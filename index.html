@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>अन्न वन — संपूर्ण योजना</title>
+<style>
+  :root {
+    --ink: #2a2419;
+    --paper: #f5ecd9;
+    --line: #e0d2b0;
+    --soil: #5c4326;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    padding: 12px;
+    font-family: 'Noto Sans Devanagari', 'Mangal', 'Arial Unicode MS', Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.6;
+    background-image: repeating-linear-gradient(0deg,transparent 0,transparent 28px,var(--line) 28px,var(--line) 29px);
+  }
+  h1 { font-size: 19px; border-bottom: 2px solid var(--soil); padding-bottom: 6px; margin-bottom: 5px; }
+  .sub { font-size: 12px; color: var(--soil); font-style: italic; margin-bottom: 14px; line-height: 1.5; }
+
+  /* COUNTS — 2 col on mobile */
+  .counts { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-bottom: 14px; }
+  .cc { background: #fbf6e8; border: 1px solid var(--line); padding: 8px 10px; text-align: center; font-size: 12px; border-radius: 3px; }
+  .cc strong { display: block; font-size: 24px; color: var(--soil); line-height: 1.2; }
+
+  /* MAP — scrollable wrapper */
+  .map-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 2px solid var(--soil);
+    border-radius: 3px;
+    background: #fbf6e8;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .map-wrap svg { display: block; width: 820px; }
+  .scroll-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--soil);
+    margin-bottom: 14px;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+  /* LEGEND — single column */
+  .legend { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 14px; font-size: 13px; }
+  .li { display: flex; align-items: center; gap: 10px; }
+  .dot { border-radius: 50%; border: 1.5px solid #444; flex-shrink: 0; }
+
+  /* CARDS */
+  .card { background: #fbf6e8; border-left: 4px solid var(--soil); padding: 12px 14px; font-size: 13px; line-height: 1.8; margin-bottom: 12px; }
+  .card h3 { font-size: 14px; margin-bottom: 8px; color: var(--soil); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+
+  /* TABLES — scrollable */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 12px; }
+  table { width: 100%; min-width: 360px; border-collapse: collapse; font-size: 13px; background: #fbf6e8; }
+  th, td { padding: 8px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+  th { background: var(--soil); color: var(--paper); font-weight: normal; font-size: 12px; }
+  td.c { font-family: monospace; color: var(--soil); }
+
+  /* STATUS TAGS */
+  .kaym { background: #c0392b; color:#fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; white-space: nowrap; }
+  .thev { background: #d35400; color:#fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; white-space: nowrap; }
+  .kadh { background: #c67600; color:#fff; padding: 2px 8px; border-radius: 10px; font-size: 11px; white-space: nowrap; }
+
+  /* SEED GRID — single col */
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .grid2 > div { background: rgba(0,0,0,0.03); padding: 10px 12px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>अन्न वन — संपूर्ण लागवड योजना</h1>
+<div class="sub">११.५ गुंठे · ४१m × २८m · पुणे जिल्हा · खडकाळ जमीन · मायक्रो स्प्रिंकलर · जून लागवड</div>
+
+<div class="counts">
+  <div class="cc"><strong>१०</strong>दीर्घकालीन<br><span style="font-size:11px">कायमस्वरूपी</span></div>
+  <div class="cc"><strong>१४</strong>मध्यम कालावधी<br><span style="font-size:11px">८ ठेवायचे · ६ काढायचे</span></div>
+  <div class="cc"><strong>२४</strong>केळ<br><span style="font-size:11px">३ मीटर अंतर</span></div>
+  <div class="cc"><strong>१६</strong>पपई<br><span style="font-size:11px">विखुरलेली</span></div>
+  <div class="cc"><strong>६</strong>शेवगा<br><span style="font-size:11px">सीमेजवळ</span></div>
+  <div class="cc"><strong>५</strong>भाजीपाला वाफे<br><span style="font-size:11px">खरीप + रब्बी</span></div>
+  <div class="cc"><strong>६०</strong>एकूण खड्डे<br><span style="font-size:11px">मे महिन्यात खोदा</span></div>
+  <div class="cc"><strong>१३८m</strong>गिरिपुष्प<br><span style="font-size:11px">२७६ कटिंग, सीमा</span></div>
+</div>
+
+<!-- MAP in scrollable wrapper -->
+<div class="map-wrap">
+  <svg id="map" viewBox="0 0 820 570" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<div class="scroll-hint">← उजवीकडे स्क्रोल करा — संपूर्ण नकाशा पाहण्यासाठी →</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="li"><span class="dot" style="background:#c0392b;width:20px;height:20px"></span> दीर्घकालीन — कायमस्वरूपी (१०)</div>
+  <div class="li"><span class="dot" style="background:#d35400;width:15px;height:15px"></span> मध्यम — ठेवायचे (८)</div>
+  <div class="li"><span class="dot" style="background:#c67600;width:15px;height:15px;border-style:dashed"></span> मध्यम — काढायचे वर्ष ५-७ (६)</div>
+  <div class="li"><span class="dot" style="background:#1a6fa8;width:14px;height:14px"></span> केळ (२४)</div>
+  <div class="li"><span class="dot" style="background:#c2185b;width:11px;height:11px"></span> पपई (१६)</div>
+  <div class="li"><span class="dot" style="background:#00796b;width:14px;height:14px"></span> शेवगा (६)</div>
+  <div class="li"><span class="dot" style="background:#6a1b9a;width:11px;height:11px"></span> तुळस (७)</div>
+  <div class="li"><span style="display:inline-block;width:13px;height:13px;background:#4e342e;flex-shrink:0"></span> कढीपत्ता (४)</div>
+  <div class="li"><span class="dot" style="background:#0097a7;width:12px;height:12px"></span> गवती चहा (४)</div>
+  <div class="li"><span style="display:inline-block;width:18px;height:12px;background:#f4d4a0;border:1px dashed #bf360c;flex-shrink:0"></span> भाजीपाला वाफे (५)</div>
+  <div class="li"><span style="display:inline-block;width:12px;height:12px;background:#558b2f;flex-shrink:0"></span> गिरिपुष्प सीमा</div>
+</div>
+
+<!-- COORDINATE TABLE -->
+<div class="tbl-wrap">
+  <table id="tbl">
+    <thead>
+      <tr><th>झाड</th><th>X मीटर</th><th>Y मीटर</th><th>दर्जा</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- PIT FILLING -->
+<div class="card">
+  <h3>खड्डा भरणे — लागवडीच्या २ आठवडे आधी</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>खड्डा प्रकार</th><th>गाय शेण खत</th><th>निंब केक</th><th>SSP</th></tr></thead>
+      <tbody>
+        <tr><td>दीर्घकालीन</td><td class="c">८-१० किलो</td><td class="c">१ किलो</td><td class="c">१०० ग्रॅम</td></tr>
+        <tr><td>मध्यम</td><td class="c">४-५ किलो</td><td class="c">५०० ग्रॅम</td><td class="c">५० ग्रॅम</td></tr>
+        <tr><td>केळ</td><td class="c">४ किलो</td><td class="c">२५० ग्रॅम</td><td class="c">५० ग्रॅम</td></tr>
+        <tr><td>पपई + शेवगा</td><td class="c">२ किलो</td><td class="c">१०० ग्रॅम</td><td class="c">२५ ग्रॅम</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>एकूण लागेल:</strong> गाय शेण खत ~८०० किलो · निंब केक ~२५ किलो · SSP ~१.५ किलो</p>
+</div>
+
+<!-- SEED SOWING -->
+<div class="card">
+  <h3>बियाणे पेरणी — पहिल्या पावसाच्या दिवशी</h3>
+  <div class="grid2">
+    <div>
+      <strong>सर्वत्र प्रसारण करा:</strong><br>
+      चवळी — ३ किलो<br>
+      हिरवा मूग — ३ किलो<br>
+      सनई — १.५ किलो<br>
+      कुळीथ — १ किलो<br><br>
+      एकत्र मिसळून संपूर्ण जमिनीवर विखरा
+    </div>
+    <div>
+      <strong>ठिकठिकाणी लावा:</strong><br>
+      एरंडी — ३ मीटर अंतरावर · २५० ग्रॅम<br>
+      तूर — १.५ मीटर अंतरावर · २५० ग्रॅम<br><br>
+      ⚠️ पहिल्या पावसानंतर <strong>२५-३० दिवसांत</strong> काँग्रेस गवत फुलण्यापूर्वी विळ्याने कापा
+    </div>
+  </div>
+</div>
+
+<!-- GLIRICIDIA -->
+<div class="card">
+  <h3>गिरिपुष्प सीमा</h3>
+  <p>संपूर्ण <strong>१३८ मीटर</strong> सीमेवर. ५० सेंटीमीटर अंतरावर कटिंग लावा. एकूण: <strong>२७६ कटिंग.</strong> जवळच्या शेतातून विनामूल्य मिळवा. मे महिन्यात पहिल्या पावसाआधी लावा — आधी लावल्यास स्वतःच रुजतात.</p>
+</div>
+
+<script>
+(function(){
+  const svg = document.getElementById('map');
+  const NS = 'http://www.w3.org/2000/svg';
+  const X0=100, YB=500, SC=15;
+  const px = x => X0 + x*SC;
+  const py = y => YB - y*SC;
+
+  function el(tag,attrs={},par=svg){
+    const n=document.createElementNS(NS,tag);
+    for(const [k,v] of Object.entries(attrs)) n.setAttribute(k,v);
+    par.appendChild(n); return n;
+  }
+  // Increased default font-size: 8→10
+  function txt(s,x,y,at={}){
+    const t=el('text',Object.assign({x,y,'text-anchor':'middle','font-size':10,fill:'#2a2419'},at));
+    t.textContent=s; return t;
+  }
+  function dot(x,y,r,fill,stroke,sw=1.5,dash=''){
+    el('circle',{cx:px(x),cy:py(y),r,fill,stroke,'stroke-width':sw,'stroke-dasharray':dash});
+  }
+  // Increased label fonts: r>12?7:6 → r>12?9:7.5
+  function ldot(x,y,r,fill,stroke,code,sw=1.5,dash=''){
+    dot(x,y,r,fill,stroke,sw,dash);
+    const t=el('text',{x:px(x),y:py(y)+4,'text-anchor':'middle','font-size':r>12?9:7.5,fill:'white','font-weight':'bold'});
+    t.textContent=code;
+  }
+
+  const defs=el('defs');
+  const gp=el('pattern',{id:'gnd',patternUnits:'userSpaceOnUse',width:12,height:12},defs);
+  el('rect',{width:12,height:12,fill:'#ede0bb'},gp);
+  el('circle',{cx:2,cy:3,r:0.5,fill:'#9a8840'},gp);
+  el('circle',{cx:9,cy:8,r:0.4,fill:'#9a8840'},gp);
+
+  el('rect',{x:0,y:0,width:820,height:570,fill:'#fbf6e8'});
+  el('rect',{x:px(0),y:py(28),width:41*SC,height:28*SC,fill:'url(#gnd)',stroke:'#5c4326','stroke-width':3});
+
+  // Buffer
+  el('rect',{x:px(4),y:py(24),width:33*SC,height:20*SC,fill:'none',stroke:'#8c7a52','stroke-width':1,'stroke-dasharray':'5 4',opacity:0.45});
+
+  // Service paths
+  el('path',{d:`M ${px(2)} ${py(14)} C ${px(10)} ${py(17)}, ${px(20)} ${py(11)}, ${px(39)} ${py(14)}`,fill:'none',stroke:'#9b8a66','stroke-width':8,opacity:0.18,'stroke-linecap':'round'});
+  el('path',{d:`M ${px(20.5)} ${py(2)} C ${px(19)} ${py(9)}, ${px(22)} ${py(19)}, ${px(20.5)} ${py(26)}`,fill:'none',stroke:'#9b8a66','stroke-width':7,opacity:0.14,'stroke-linecap':'round'});
+
+  // Compass — bigger fonts
+  const cg=el('g',{transform:'translate(762,44)'});
+  el('circle',{r:22,fill:'#fbf6e8',stroke:'#5c4326','stroke-width':1.5},cg);
+  el('polygon',{points:'0,-19 4.5,0 0,19 -4.5,0',fill:'#5c4326'},cg);
+  el('polygon',{points:'0,-19 4.5,0 0,0',fill:'#2a2419'},cg);
+  [['उ',0,-24,true],['द',0,30,false],['प',-27,3,false],['पू',27,3,false]].forEach(([s,x,y,b])=>{
+    const t=el('text',{x,y,'text-anchor':'middle','font-size':b?12:10,fill:b?'#2a2419':'#5c4326','font-weight':b?'bold':'normal'},cg);
+    t.textContent=s;
+  });
+
+  // Scale — bigger
+  const sg=el('g',{transform:`translate(${px(0)},520)`});
+  el('line',{x1:0,y1:0,x2:150,y2:0,stroke:'#2a2419','stroke-width':2},sg);
+  [0,75,150].forEach(x=>el('line',{x1:x,y1:-5,x2:x,y2:5,stroke:'#2a2419','stroke-width':2},sg));
+  [['०',0,'start'],['५m',75,'middle'],['१०m',150,'end']].forEach(([s,x,a])=>{
+    const t=el('text',{x,y:18,'text-anchor':a,'font-size':11,fill:'#2a2419'},sg);t.textContent=s;
+  });
+
+  txt('उत्तर — ४१ m',px(20.5),py(28)-7,{'font-size':11,fill:'#5c4326','font-style':'italic'});
+  txt('दक्षिण — ४१ m',px(20.5),py(0)+15,{'font-size':11,fill:'#5c4326','font-style':'italic'});
+
+  // Gliricidia — slightly bigger squares
+  for(let x=1.5;x<41;x+=3){
+    el('rect',{x:px(x)-4,y:py(28)-4,width:8,height:8,fill:'#558b2f',opacity:0.85});
+    el('rect',{x:px(x)-4,y:py(0)-4,width:8,height:8,fill:'#558b2f',opacity:0.85});
+  }
+  for(let y=1.5;y<28;y+=3){
+    el('rect',{x:px(0)-4,y:py(y)-4,width:8,height:8,fill:'#558b2f',opacity:0.85});
+    el('rect',{x:px(41)-4,y:py(y)-4,width:8,height:8,fill:'#558b2f',opacity:0.85});
+  }
+
+  // Water
+  el('rect',{x:px(0.3),y:py(2)-11,width:26,height:14,rx:2,fill:'#1565c0',opacity:0.9});
+  const wt=el('text',{x:px(0.3)+13,y:py(2)-3,'text-anchor':'middle','font-size':9,fill:'white','font-weight':'bold'});
+  wt.textContent='पाणी';
+
+  // VEG BEDS
+  [['भाजी १',6.0,6.2,3.0,2.0],['भाजी २',32.0,6.2,3.0,2.0],
+   ['वेली',19.0,17.2,3.5,2.0],['भाजी ३',4.0,9.2,3.0,2.0],
+   ['तीन बहिणी',13.5,4.5,3.0,2.0]
+  ].forEach(([name,x,y,w,h])=>{
+    el('rect',{x:px(x),y:py(y+h),width:w*SC,height:h*SC,fill:'#f4d4a0',stroke:'#bf360c','stroke-width':1.3,'stroke-dasharray':'3 2',opacity:0.88});
+    txt(name,px(x+w/2),py(y+h/2)+3.5,{'font-size':8.5,fill:'#bf360c','font-weight':'bold'});
+  });
+
+  // Lemongrass (r: 6→7)
+  [[1,1],[40,1],[1,27],[40,27]].forEach(([x,y])=>
+    el('circle',{cx:px(x),cy:py(y),r:7,fill:'#0097a7',stroke:'#006978','stroke-width':1.2}));
+
+  // Moringa (r: 9→11)
+  [[2,26],[20.5,26.5],[39,26],[2,2],[20.5,1.5],[39,2]].forEach(([x,y])=>
+    ldot(x,y,11,'#00796b','#004d40','शे',1.4));
+
+  // Bananas (r: 7→8)
+  [[36.5,25.5],[23.5,24.5],[37.5,22.5],[21.5,22.0],[2.0,21.5],[16.5,21.5],
+   [33.0,20.5],[6.0,18.0],[23.5,17.0],[28.5,16.5],[33.5,16.5],[20.0,16.0],
+   [12.0,13.5],[23.0,12.0],[9.0,11.5],[2.5,10.5],[19.5,10.5],[23.5,8.0],
+   [15.5,7.5],[26.5,7.0],[18.5,6.5],[5.5,6.0],[4.0,2.5],[22.0,2.5]
+  ].forEach(([x,y])=>dot(x,y,8,'#1a6fa8','#0d47a1',1.2));
+
+  // Papayas (r: 5→6)
+  [[17.0,24.0],[28.5,22.5],[9.5,21.5],[4.5,20.5],[13.5,20.0],[26.0,16.5],
+   [3.0,16.0],[31.0,15.0],[29.0,11.5],[8.5,9.5],[33.0,8.5],[25.0,5.5],
+   [7.5,5.0],[12.5,4.5],[36.0,4.5],[38.5,2.0]
+  ].forEach(([x,y])=>dot(x,y,6,'#c2185b','#880e4f',1.1));
+
+  // Tulsi (r: 4→5)
+  [[3.55,17.75],[12.05,21.75],[18.55,19.75],[25.05,1.75],
+   [29.05,18.25],[32.05,10.25],[38.05,4.75]
+  ].forEach(([x,y])=>dot(x,y,5,'#6a1b9a','#4a148c',1.1));
+
+  // Curry leaf (squares: 8→10)
+  [[31.0,10.1],[37.0,4.7],[18.7,19.6],[24.0,1.7]].forEach(([x,y])=>
+    el('rect',{x:px(x)-5,y:py(y)-5,width:10,height:10,fill:'#4e342e',stroke:'#2d1b0e','stroke-width':1.2}));
+
+  // MID RETAIN (r: 10→12)
+  const midR=[
+    ['करवंद',2.5,6.0,'कर.'],['डाळिंब',3.0,18.5,'डा.'],
+    ['पेरू',9.0,18.0,'पे.'],['पेरू',17.5,10.0,'पे.'],
+    ['डाळिंब',28.5,19.0,'डा.'],['लिंबू',31.5,11.0,'लिं.'],
+    ['मोसंबी',37.5,5.5,'मो.'],['करवंद',38.5,24.5,'कर.']
+  ];
+  midR.forEach(([,x,y,c])=>ldot(x,y,12,'#d35400','#a04000',c,1.6));
+
+  // MID TEMP (r: 10→12)
+  const midT=[
+    ['अंजीर',11.0,10.5,'अं.'],['डाळिंब',11.5,22.5,'डा.'],
+    ['पेरू',15.5,25.5,'पे.'],['लिंबू',18.0,20.5,'लिं.'],
+    ['मोसंबी',24.5,2.5,'मो.'],['अंजीर',35.5,18.5,'अं.']
+  ];
+  midT.forEach(([,x,y,c])=>ldot(x,y,12,'#c67600','#7f4e00',c,1.6,'3 2'));
+
+  // LONG-TERM (r: 16→18, name font: 7.5→9.5, label offset: -20→-24)
+  const longData=[
+    ['आंबा - Kesar',15.5,15.5,'आं.क'],
+    ['आंबा - Dasheri',26.0,12.5,'आं.द'],
+    ['आंबा - Ratna',21.0,24.0,'आं.र'],
+    ['आंबा - Totapuri',33.5,23.5,'आं.त'],
+    ['सीताफळ',5.5,23.5,'सीता'],
+    ['सीताफळ',36.5,13.5,'सीता'],
+    ['आवळा NA-7',9.5,4.0,'आव.१'],
+    ['आवळा Krishna',20.0,4.0,'आव.२'],
+    ['बेल',31.5,4.0,'बेल'],
+    ['कवठ',4.5,13.0,'कवठ']
+  ];
+  longData.forEach(([name,x,y,c])=>{
+    ldot(x,y,18,'#c0392b','#7b241c',c,2.2);
+    txt(name,px(x),py(y)-24,{'font-size':9.5,fill:'#7b241c','font-weight':'bold'});
+  });
+
+  // Build table
+  const tb=document.querySelector('#tbl tbody');
+  [
+    ...longData.map(([n,x,y])=>[n,x,y,'<span class="kaym">कायमस्वरूपी</span>']),
+    ...midR.map(([n,x,y])=>[n,x,y,'<span class="thev">ठेवायचे</span>']),
+    ...midT.map(([n,x,y])=>[n,x,y,'<span class="kadh">काढायचे वर्ष ५-७</span>'])
+  ].forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${r[0]}</td><td class="c">${r[1]}</td><td class="c">${r[2]}</td><td>${r[3]}</td>`;
+    tb.appendChild(tr);
+  });
+})();
+</script>
+
+</body>
+</html>
