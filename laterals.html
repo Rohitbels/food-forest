@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>अन्न वन v12g लॅटरल नकाशा</title>
+<meta name="claude:search" content="Marathi drip lateral map of a 41 by 28 metre food forest plot. Shows ten straight, evenly spaced 16 mm laterals from an east side pipe, with a dot for every planned plant whose name appears on hover or tap, a numbered checkbox at the end of each line to show or hide it, plus a per-lateral list of positions in feet.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3df,#1d1710);--ink:light-dark(#2a2013,#f3e8d2);--soft:light-dark(#6b573a,#c9b691);--field:light-dark(#ecdcb4,#33291a);--line:light-dark(#cdb988,#5a4a30);--deep:#5a2f16;--now:light-dark(#0b57a4,#79b8ff);--tree:light-dark(#b02a1c,#ff8f7a);--pipe:light-dark(#00636b,#4fd0d8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Mukta,'Noto Sans Devanagari',Mangal,sans-serif;overflow-x:clip}
+main,.in{max-width:1100px;margin:auto;padding:0 16px}
+header{background:var(--deep);color:#fff3da;padding:22px 0 18px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:0 0 6px}header p{margin:0;max-width:62ch}
+h2{font-size:24px;line-height:1.25;margin:34px 0 10px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:15px}.key span{display:flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:50%}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}button{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border:2px solid var(--deep);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}button:focus-visible{outline:3px solid var(--now);outline-offset:2px}
+.cb{cursor:pointer;outline:none}.cb:focus-visible .bx{stroke:var(--now);stroke-width:5}.cb .tk{visibility:hidden}.cb[aria-checked=true] .tk{visibility:visible}.cb[aria-checked=true] .bx{fill:var(--pipe)}.cb[aria-checked=false] text{opacity:.6}
+[hidden]{display:none!important}
+.d{cursor:pointer;outline:none}.d.on circle{stroke:var(--ink);stroke-width:4}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:780px}
+svg text{font-family:inherit;fill:var(--ink)}
+.lat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.lat h3{margin:0;font-size:20px}.lat ul,.do{margin:6px 0;padding-left:20px}.note{color:var(--soft);font-size:14px}
+main{padding-bottom:48px}
+</style></head><body>
+<header><div class="in"><h1>१० सरळ लॅटरल, दर ८.५ फुटांवर</h1><p>साधी १६ mm पाईप पूर्वेकडून पश्चिमेकडे सरळ टाका. भोक फक्त झाड आहे तिथेच पाडा. पुढे याच लाईनवर हंगामी पिके घेता येतील.</p></div></header>
+<main>
+<div class="sw"><button id="need">फक्त गरजेच्या लाईन</button><button id="all">सगळ्या लाईन दाखवा</button><b id="sum" aria-live="polite"></b></div>
+<p class="note" style="margin:0 0 8px">लाईनच्या पूर्व टोकाला नंबर आणि चौकोन आहे: टिक केली की लाईन दिसते, काढली की लपते. झाडाच्या ठिपक्यावर माउस न्या किंवा बोटाने दाबा: नाव दिसेल.</p>
+<div class="scroll"><svg id="m" viewBox="0 0 900 610" role="group" aria-label="दहा सरळ लॅटरलचा नकाशा"></svg></div>
+<p class="note">भरलेला ठिपका: आज लावलेले. पोकळ ठिपका: पुढे लावायचे, तिथे अजून भोक पाडू नका. तुटक कडा: दोनपैकी एका जागी झाड आहे. तुटक रेघ: लाईनपासून झाडापर्यंत बारीक नळी.</p>
+<p class="key" id="k"></p>
+<h2>प्रत्येक लॅटरलवर आज काय उघडायचे</h2>
+<p class="note">मापे: पश्चिमेपासून × दक्षिणेपासून, फुटात. ही v12 योजनेची मापे आहेत, प्रत्यक्ष जागा थोडी वेगळी असेल. ? असलेल्या जागी झाड असेल तरच भोक पाडा. कंसातला आकडा म्हणजे झाड लाईनपासून किती फूट दूर आहे.</p>
+<div class="lat" id="l"></div>
+<h2>टाकताना</h2>
+<ul class="do"><li>पूर्वेच्या पाईपवर दक्षिण कोपऱ्यापासून ८ ft वर पहिली खूण करा, मग दर ८.५ ft वर. पश्चिम कडेलाही तशाच खुणा करून दोरी ताणा, म्हणजे लाईन सरळ येते.</li>
+<li>झाड लाईनपासून १.५ ft पेक्षा दूर असेल तर भोकातून ४ mm ची बारीक नळी झाडापर्यंत न्या. सगळ्यात लांब झाड सुमारे ४ ft वर आहे.</li>
+<li>लाईन खोडाला चिकटत असेल तर तिथे १ ft बाजूला सरकवा.</li>
+<li>केळ आणि मोठी झाडे: २ × ८ L/तास. लिंबू: २ × ४ L/तास.</li>
+<li>प्रत्येक लाईनला सुरुवातीला व्हॉल्व्ह आणि पश्चिम टोकाला एंड कॅप. बायपास तळ्यात उघडा ठेवा.</li>
+<li>१६ mm पाईप सुमारे ४०० m, वाया धरून ४२० m.</li></ul>
+<h2>हंगामी पिकासाठी</h2>
+<ul class="do"><li>लाईनच्या दोन्ही बाजूंना मिळून २ ते ३ ft रुंद वाफा करा. त्या भागात दर १ ft वर भोक पाडा.</li>
+<li>दोन लाईनमधली बाकी जागा कोरडी राहते. तिथेही पीक हवे असेल तर मधोमध आणखी एक लाईन टाका.</li>
+<li>दर १ ft वर ४ L/तास ड्रिपर लावल्यास एका पूर्ण लाईनला सुमारे ५०० L/तास लागतात. १ इंच पाईपवर अशा २-३ लाईनच एका वेळी चालवा.</li></ul>
+</main>
+<script>{
+const FT=3.28084,X=x=>60+x*19,Y=y=>560-y*19,dn=s=>String(s).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+// [name,x,y,state] state: 1 planted, 2 one of two possible spots, 0 later
+const PT=[['आंबा',15.5,15.5,1],['आंबा दशेरी',26,12.5,0],['चिंच',33.5,23.5,1],['बोर',21,24,0],['सीताफळ',5.5,23.5,1],['सीताफळ',36.5,13.5,0],['आवळा?',9.5,4,2],['आवळा?',20,4,2],['बेल',31.5,4,0],['कवठ',4.5,13,0],
+['करवंद',2.5,6,0],['डाळिंब',3,18.5,0],['पेरू',9,18,0],['अंजीर',11,10.5,0],['डाळिंब',11.5,22.5,0],['पेरू',15.5,25.5,0],['पेरू',17.5,10,0],['लिंबू?',18,20.5,2],['कागदी लिंबू?',24.5,2.5,2],['डाळिंब',28.5,19,0],['लिंबू?',31.5,11,2],['अंजीर',35.5,18.5,0],['कागदी लिंबू?',37.5,5.5,2],['करवंद',38.5,24.5,0],['करवंद',40,20,0],['करवंद',40,7.5,0]];
+const B=[[2,21.5],[6,18],[2.5,10.5],[36.5,25.5],[37.5,22.5],[33,20.5],[33.5,16.5],[28.5,16.5],[5.5,6],[4,2.5],[22,2.5],[18.5,6.5],[26.5,7],[15.5,7.5],[23.5,8]];
+const P=[[17,24],[28.5,22.5],[9.5,21.5],[4.5,20.5],[13.5,20],[26,16.5],[3,16],[31,15],[29,11.5],[8.5,9.5],[33,8.5],[25,5.5],[7.5,5],[12.5,4.5],[36,4.5],[38.5,2],[13,27],[27.5,27],[22,17.5],[13.5,9.5],[25,19],[36,8],[2,26],[20.5,26.5],[39,26],[2,2],[20.5,1.5],[39,2]];
+const L=Array.from({length:10},(_,i)=>(8+8.5*i)/FT),W=1.5;
+const near=y=>L.reduce((a,l,i)=>Math.abs(l-y)<Math.abs(L[a]-y)?i:a,0);
+const svg=document.getElementById('m');
+const tx=(s,x,y,a='')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" ${a}>${s}</text>`;
+const C={'केळ':'#1565c0','पपई':'#d81b60','शेवगा':'#00897b','आंबा':'#e08600','चिंच':'#7a4a2a','बोर':'#a1622f','सीताफळ':'#558b2f','आवळा':'#8aa800','बेल':'#33691e','कवठ':'#8d6e63','करवंद':'#6a1b9a','डाळिंब':'#c62828','पेरू':'#2e9e4f','अंजीर':'#5e3585','लिंबू':'#c9ac00'};
+const col=n=>C[n]||(n.includes('लिंबू')?C['लिंबू']:C['आंबा']);
+// every plant: [name,x,y,state]; the last six of P are moringa
+const A=[...P.map((p,i)=>[i<P.length-6?'पपई':'शेवगा',...p,0]),...PT.map(t=>[t[0].replace('?',''),t[1],t[2],t[3]]),...B.map(b=>['केळ',...b,1])];
+let h=`<rect x="${X(0)}" y="${Y(28)}" width="${41*19}" height="${28*19}" fill="var(--field)" stroke="var(--soft)" stroke-width="2"/>`;
+for(let f=20;f<134;f+=20)h+=`<path d="M${X(f/FT)} ${Y(0)}V${Y(28)}" stroke="var(--line)"/>`+tx(dn(f)+' ft',X(f/FT),Y(0)+18);
+for(let f=20;f<92;f+=20)h+=`<path d="M${X(0)} ${Y(f/FT)}H${X(41)}" stroke="var(--line)"/>`+tx(dn(f)+' ft',X(0)-24,Y(f/FT)+4);
+h+=tx('उत्तर',X(20.5),18,'font-weight="700"')+tx('दक्षिण',X(20.5),Y(0)+38,'font-weight="700"')+tx('पश्चिम',X(0)-28,Y(28)+14,'font-weight="700"');
+h+=`<path d="M${X(40.6)} ${Y(1)}V${Y(27.4)}" stroke="var(--ink)" stroke-width="6"/>`+tx('१ इंच पाईप (पूर्व)',X(41)+6,18,'font-weight="700"');
+L.forEach((y,i)=>{h+=`<g class="ln"><path d="M${X(40.6)} ${Y(y)}H${X(W)}" stroke="var(--pipe)" stroke-width="3"/><rect x="${X(W)-6}" y="${Y(y)-6}" width="12" height="12" fill="var(--bg)" stroke="var(--pipe)" stroke-width="3"/>`
+ +A.filter(a=>a[3]&&near(a[2])==i&&Math.abs(y-a[2])*FT>1.5).map(a=>`<path d="M${X(a[1])} ${Y(y)}V${Y(a[2])}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`).join('')+'</g>'
+ +`<g class="cb" data-l="${i}" role="checkbox" tabindex="0" aria-checked="true" aria-label="लाईन ${i+1}"><rect x="${X(41)+3}" y="${Y(y)-23}" width="58" height="46" fill="transparent"/><text x="${X(41)+18}" y="${Y(y)+7}" font-size="19" font-weight="700" text-anchor="middle" style="fill:var(--pipe)">${dn(i+1)}</text><rect class="bx" x="${X(41)+33}" y="${Y(y)-11}" width="22" height="22" rx="4" fill="var(--bg)" stroke="var(--pipe)" stroke-width="2.5"/><path class="tk" d="M${X(41)+38} ${Y(y)}l5 5l8 -10" fill="none" stroke="var(--bg)" stroke-width="3.5"/></g>`});
+A.forEach(([n,x,y,s],i)=>{const c=col(n);h+=`<g class="d" data-i="${i}" tabindex="0" role="img" aria-label="${n}"><circle cx="${X(x)}" cy="${Y(y)}" r="${s?10:8}" fill="${s==1?c:'var(--bg)'}" stroke="${s==1?'#fff':c}" stroke-width="${s==1?2:3.5}" ${s==2?'stroke-dasharray="5 3"':''}/></g>`});
+h+='<g id="tip" pointer-events="none" visibility="hidden"><rect rx="6" height="34" fill="var(--ink)"/><text y="23" font-size="18" font-weight="700" text-anchor="middle" style="fill:var(--bg)"></text></g>';
+svg.innerHTML=h;
+const tip=document.getElementById('tip'),dots=[...svg.querySelectorAll('.d')];
+let cur=-1;
+function show(i){
+ if(i===cur)return;if(cur>=0)dots[cur].classList.remove('on');cur=i;
+ if(i<0){tip.setAttribute('visibility','hidden');return}
+ dots[i].classList.add('on');
+ const[n,x,y]=A[i],t=tip.lastChild,r=tip.firstChild;t.textContent=n;
+ const w=t.getComputedTextLength()+24;r.setAttribute('width',w);t.setAttribute('x',w/2);
+ const top=Y(y)-50<0?Y(y)+16:Y(y)-50;
+ tip.setAttribute('transform',`translate(${Math.min(900-w,Math.max(0,X(x)-w/2))} ${top})`);tip.setAttribute('visibility','visible');
+}
+// nearest dot to the pointer, so a finger need not hit it exactly
+function pick(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());let b=-1,m=20;
+ A.forEach(([,x,y],i)=>{const d=Math.hypot(X(x)-p.x,Y(y)-p.y);if(d<m){m=d;b=i}});show(b)}
+svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')pick(e)});
+svg.addEventListener('click',pick);
+svg.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')show(-1)});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.d');if(g&&g.matches(':focus-visible'))show(+g.dataset.i)});
+svg.addEventListener('focusout',()=>show(-1));
+document.getElementById('k').innerHTML=Object.entries(C).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+const at=(x,y)=>dn(Math.round(x*FT))+' × '+dn(Math.round(y*FT));
+document.getElementById('l').innerHTML=L.map((l,i)=>{
+ const li=[...PT.filter(t=>t[3]).map(t=>[`<b>${t[0]}</b>`,t[1],t[2]]),...B.map(b=>['केळ',...b])].filter(q=>near(q[2])==i).sort((a,b)=>b[1]-a[1]);
+ return `<section><h3 style="color:var(--pipe)">लाईन ${dn(i+1)}: दक्षिणेपासून ${dn(8+8.5*i)} ft</h3><ul>${li.map(q=>`<li>${q[0]} ${at(q[1],q[2])} (${dn((Math.abs(q[2]-l)*FT).toFixed(1))} ft)</li>`).join('')||'<li>आज काही नाही</li>'}</ul></section>`}).join('');
+// which lines are shown; a line is needed when a planted plant is nearest to it
+const NEED=L.map((_,i)=>A.some(a=>a[3]==1&&near(a[2])==i)),KEY='annvan-v12g-lines';
+let on=[...NEED];
+try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.length===L.length)on=v.map(Boolean)}catch{}
+const lns=[...svg.querySelectorAll('.ln')],cbs=[...svg.querySelectorAll('.cb')],secs=[...document.getElementById('l').children];
+function apply(save){
+ on.forEach((v,i)=>{lns[i].style.display=v?'':'none';cbs[i].setAttribute('aria-checked',v);secs[i].hidden=!v});
+ const n=on.filter(Boolean).length;
+ document.getElementById('sum').textContent=`${dn(n)} लाईन, सुमारे ${dn(Math.ceil(n*39.1*1.07/10)*10)} m पाईप`;
+ if(save)try{localStorage.setItem(KEY,JSON.stringify(on))}catch{}
+}
+cbs.forEach((g,i)=>{const t=()=>{on[i]=!on[i];apply(1)};g.addEventListener('click',t);g.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}})});
+document.getElementById('need').addEventListener('click',()=>{on=[...NEED];apply(1)});
+document.getElementById('all').addEventListener('click',()=>{on=on.map(()=>true);apply(1)});
+apply();
+}</script></body></html>
